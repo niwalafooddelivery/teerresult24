@@ -82,6 +82,24 @@ async function main() {
       description: 'Night edition archery session outcome in Meghalaya.',
       order: 4,
     },
+    {
+      name: 'Shillong Morning Teer',
+      slug: 'shillong-morning-teer',
+      location: 'Polo Grounds / Morning Session, Shillong, Meghalaya',
+      round1Time: '10:30 AM',
+      round2Time: '11:30 AM',
+      description: 'Daily morning edition traditional archery session results for Shillong.',
+      order: 5,
+    },
+    {
+      name: 'Welcome Morning Teer',
+      slug: 'welcome-morning-teer',
+      location: 'Meghalaya / Assam Border Morning Archery Club',
+      round1Time: '10:30 AM',
+      round2Time: '11:30 AM',
+      description: 'Welcome Morning traditional archery morning round results.',
+      order: 6,
+    },
   ];
 
   const catMap = {};

@@ -135,6 +135,9 @@ export default async function HomePage() {
     ];
   }
 
+  // Filter to exactly the 4 original categories + 1 new Shillong Morning Teer
+  categories = categories.filter((c) => primarySlugs.includes(c.slug));
+
   // Sort by primarySlugs
   categories.sort((a, b) => {
     const ai = primarySlugs.indexOf(a.slug);

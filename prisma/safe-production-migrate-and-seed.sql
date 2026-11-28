@@ -233,6 +233,32 @@ ON CONFLICT ("slug") DO UPDATE SET
     "isActive" = true,
     "updatedAt" = CURRENT_TIMESTAMP;
 
+INSERT INTO "GameCategory" ("id", "name", "slug", "location", "round1Time", "round2Time", "description", "order", "isActive", "createdAt", "updatedAt")
+VALUES
+    ('shillong-morning-teer', 'Shillong Morning Teer', 'shillong-morning-teer', 'Polo Grounds / Morning Session, Shillong, Meghalaya', '10:30 AM', '11:30 AM', 'Daily morning edition traditional archery session results for Shillong.', 5, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+ON CONFLICT ("slug") DO UPDATE SET
+    "name" = EXCLUDED."name",
+    "location" = EXCLUDED."location",
+    "round1Time" = EXCLUDED."round1Time",
+    "round2Time" = EXCLUDED."round2Time",
+    "description" = EXCLUDED."description",
+    "order" = EXCLUDED."order",
+    "isActive" = true,
+    "updatedAt" = CURRENT_TIMESTAMP;
+
+INSERT INTO "GameCategory" ("id", "name", "slug", "location", "round1Time", "round2Time", "description", "order", "isActive", "createdAt", "updatedAt")
+VALUES
+    ('welcome-morning-teer', 'Welcome Morning Teer', 'welcome-morning-teer', 'Meghalaya / Assam Border Morning Archery Club', '10:30 AM', '11:30 AM', 'Welcome Morning traditional archery morning round results.', 6, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+ON CONFLICT ("slug") DO UPDATE SET
+    "name" = EXCLUDED."name",
+    "location" = EXCLUDED."location",
+    "round1Time" = EXCLUDED."round1Time",
+    "round2Time" = EXCLUDED."round2Time",
+    "description" = EXCLUDED."description",
+    "order" = EXCLUDED."order",
+    "isActive" = true,
+    "updatedAt" = CURRENT_TIMESTAMP;
+
 -- ============================================================================
 -- IDEMPOTENT ADMIN USER SEEDING (admin / TeerAdmin#2026!SecureKey)
 -- ============================================================================

@@ -103,6 +103,8 @@ export async function recordAdminResult(params, db = prisma) {
     'khanapara-teer': 'Khanapara Teer',
     'juwai-teer': 'Juwai Teer',
     'shillong-night-teer': 'Shillong Night Teer',
+    'shillong-morning-teer': 'Shillong Morning Teer',
+    'welcome-morning-teer': 'Welcome Morning Teer',
   };
   const targetName = CANONICAL_NAMES[canonicalSlug] || cleanCatInput;
 

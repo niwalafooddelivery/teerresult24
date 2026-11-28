@@ -32,8 +32,7 @@ export default function Footer() {
               <li><Link href="/khanapara-teer-result/">Khanapara Teer Result</Link></li>
               <li><Link href="/juwai-teer-result/">Juwai Teer Result</Link></li>
               <li><Link href="/shillong-night-teer/">Shillong Night Teer</Link></li>
-              <li><Link href="/shillong-morning-teer-result/">Shillong Morning Teer</Link></li>
-              <li><Link href="/welcome-morning-teer-result/">Welcome Morning Teer</Link></li>
+              <li><Link href="/shillong-morning-teer-result/">Shillong Morning Result</Link></li>
             </ul>
           </div>
 
@@ -61,6 +60,19 @@ export default function Footer() {
               <li><Link href="/correction-policy/">Correction Policy</Link></li>
             </ul>
           </div>
+        </div>
+
+        {/* Main Keywords / SEO Quick Searches */}
+        <div style={{ borderTop: '1px solid rgba(255,255,255,0.18)', marginTop: '28px', paddingTop: '16px', fontSize: '0.8rem', color: 'rgba(255,255,255,0.85)', lineHeight: '1.8' }}>
+          <strong>Main Keywords:</strong>{' '}
+          <Link href="/shillong-morning-teer-result/" style={{ color: '#fff', textDecoration: 'underline' }}>Shillong Morning Result</Link> •{' '}
+          <Link href="/shillong-morning-teer-result/" style={{ color: '#fff', textDecoration: 'underline' }}>Shillong Morning Teer Result Today</Link> •{' '}
+          <Link href="/shillong-morning-teer-result/" style={{ color: '#fff', textDecoration: 'underline' }}>Shillong Morning Result F/R (10:30 AM)</Link> •{' '}
+          <Link href="/shillong-morning-teer-result/" style={{ color: '#fff', textDecoration: 'underline' }}>Shillong Morning Result S/R (11:30 AM)</Link> •{' '}
+          <Link href="/shillong-teer-result/" style={{ color: '#fff', textDecoration: 'underline' }}>Shillong Teer Result</Link> •{' '}
+          <Link href="/khanapara-teer-result/" style={{ color: '#fff', textDecoration: 'underline' }}>Khanapara Teer Result</Link> •{' '}
+          <Link href="/juwai-teer-result/" style={{ color: '#fff', textDecoration: 'underline' }}>Juwai Teer Result</Link> •{' '}
+          <Link href="/shillong-night-teer/" style={{ color: '#fff', textDecoration: 'underline' }}>Shillong Night Teer</Link>
         </div>
 
         {/* Footer Bottom / Copyright */}

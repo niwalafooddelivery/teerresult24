@@ -43,9 +43,18 @@ export async function GET() {
       categories = [];
     }
 
+    const targetSlugs = [
+      'shillong-teer',
+      'khanapara-teer',
+      'juwai-teer',
+      'shillong-night-teer',
+      'shillong-morning-teer',
+      'welcome-morning-teer',
+    ];
+
     // Graceful fallback if database has no categories or is unmigrated
     if (!categories || categories.length === 0) {
-      const fallbackData = OFFICIAL_CATEGORIES.map((cat) => ({
+      const fallbackData = OFFICIAL_CATEGORIES.filter((cat) => targetSlugs.includes(cat.slug)).map((cat) => ({
         id: cat.id,
         name: cat.name,
         slug: cat.slug,
@@ -76,7 +85,10 @@ export async function GET() {
       );
     }
 
-    const liveData = categories.map((cat) => {
+    const liveData = categories
+      .filter((cat) => targetSlugs.includes(cat.slug))
+      .sort((a, b) => targetSlugs.indexOf(a.slug) - targetSlugs.indexOf(b.slug))
+      .map((cat) => {
       const result = cat.results?.[0] || null;
       return {
         id: cat.id,

@@ -14,6 +14,7 @@ function revalidatePublicPages() {
     revalidatePath('/khanapara-teer-result/');
     revalidatePath('/juwai-teer-result/');
     revalidatePath('/shillong-night-teer/');
+    revalidatePath('/shillong-morning-teer-result/');
     revalidatePath('/previous-results/');
     revalidatePath('/teer-result-history/');
   } catch (err) {
