@@ -1,0 +1,23 @@
+TeerResult24 — Six Category Production Fix
+
+What changed:
+- Added an insert-only, idempotent category sync helper.
+- Homepage and /api/results/today now ensure missing canonical categories exist before reading them.
+- Admin category listing uses the same safe sync through getOfficialCategories.
+- Existing category rows are not updated by this new helper. Existing TeerResult records are not deleted or reset.
+
+Deploy:
+1. Extract this ZIP and replace the project files in the GitHub repository (or copy the changed files).
+2. Commit and push to the main branch.
+3. Wait for Cloudflare Workers build/deployment to show Ready.
+4. Open https://teerresult24.com/api/results/today/ once. This triggers the safe insert of any missing categories.
+5. Refresh https://teerresult24.com/ and /admin/dashboard/.
+
+Important:
+- Do not run database reset commands.
+- Do not delete production database records.
+- The sync inserts missing canonical categories only; it does not create today's result records or invent result numbers.
+
+Validation note:
+- JavaScript syntax checks passed for the modified source files.
+- A full Next.js build could not be completed in this environment because dependency installation timed out.
