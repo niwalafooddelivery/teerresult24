@@ -115,7 +115,7 @@ export function resolveCanonicalCategorySlug(input) {
 }
 
 /**
- * Ensures all four official competition categories exist in the database.
+ * Ensures all six official competition categories exist in the database.
  * Uses slug uniqueness to update or insert without creating duplicates.
  * Preserves existing database IDs (e.g. existing CUIDs or customized IDs).
  */
@@ -175,6 +175,42 @@ export async function ensureOfficialCategories(client) {
   return synced.length > 0 ? synced : OFFICIAL_CATEGORIES;
 }
 
+
+/**
+ * Inserts any missing canonical categories without modifying existing rows.
+ * Safe to run repeatedly in production: duplicate IDs/names/slugs are skipped,
+ * and existing results/category settings are left untouched.
+ */
+export async function ensureMissingOfficialCategories(client) {
+  if (!client?.gameCategory) return OFFICIAL_CATEGORIES;
+
+  try {
+    await client.gameCategory.createMany({
+      data: OFFICIAL_CATEGORIES.map((cat) => ({
+        id: cat.id,
+        name: cat.name,
+        slug: cat.slug,
+        location: cat.location,
+        round1Time: cat.round1Time,
+        round2Time: cat.round2Time,
+        description: cat.description,
+        order: cat.order,
+        isActive: true,
+      })),
+      skipDuplicates: true,
+    });
+  } catch (err) {
+    // Do not break page rendering if the DB adapter does not support createMany
+    // or a concurrent request inserts the same canonical records.
+    console.warn('[ensureMissingOfficialCategories] Safe insert skipped:', err.message || err);
+  }
+
+  return client.gameCategory.findMany({
+    where: { isActive: true },
+    orderBy: { order: 'asc' },
+  });
+}
+
 /**
  * Fetches active categories from the database, auto-seeding if empty.
  * Returns canonical list if database is unreachable.
@@ -185,10 +221,9 @@ export async function getOfficialCategories(client) {
       return OFFICIAL_CATEGORIES;
     }
 
-    let categories = await client.gameCategory.findMany({
-      where: { isActive: true },
-      orderBy: { order: 'asc' },
-    });
+    // Fill missing canonical categories even when some older categories already exist.
+    // This is insert-only and does not overwrite existing category or result data.
+    let categories = await ensureMissingOfficialCategories(client);
 
     if (!categories || categories.length === 0) {
       categories = await ensureOfficialCategories(client);

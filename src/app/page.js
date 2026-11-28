@@ -3,6 +3,7 @@ import { getTodayISTDateStr, getYesterdayISTDateStr, formatISTDisplayDate, forma
 import LiveResults from '@/components/LiveResults';
 import Link from 'next/link';
 import GameQuickLinks from '@/components/GameQuickLinks';
+import { ensureMissingOfficialCategories } from '@/lib/categories';
 
 export const revalidate = 30;
 
@@ -40,6 +41,8 @@ export default async function HomePage() {
 
   let categories = [];
   try {
+    // Safely insert missing canonical categories before reading the homepage cards.
+    await ensureMissingOfficialCategories(prisma);
     categories = await prisma.gameCategory.findMany({
       where: { isActive: true },
       orderBy: { order: 'asc' },
@@ -135,7 +138,7 @@ export default async function HomePage() {
     ];
   }
 
-  // Filter to exactly the 4 original categories + 1 new Shillong Morning Teer
+  // Keep the six supported competition categories in the homepage grid
   categories = categories.filter((c) => primarySlugs.includes(c.slug));
 
   // Sort by primarySlugs

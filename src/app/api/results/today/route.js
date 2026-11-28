@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { getTodayISTDateStr } from '@/lib/date-utils';
-import { OFFICIAL_CATEGORIES } from '@/lib/categories';
+import { OFFICIAL_CATEGORIES, ensureMissingOfficialCategories } from '@/lib/categories';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,6 +11,8 @@ export async function GET() {
 
     let categories = [];
     try {
+      // Ensure all six canonical categories exist without changing existing records.
+      await ensureMissingOfficialCategories(prisma);
       categories = await prisma.gameCategory.findMany({
         where: { isActive: true },
         orderBy: { order: 'asc' },

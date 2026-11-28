@@ -6,7 +6,7 @@
 -- 1. Never drops or resets tables.
 -- 2. Never deletes existing records or results.
 -- 3. Idempotently creates missing tables, indexes, and constraints.
--- 4. Idempotently creates the 4 official competition categories.
+-- 4. Idempotently creates the 6 official competition categories.
 -- 5. Idempotently creates the admin user if not present.
 -- ============================================================================
 
